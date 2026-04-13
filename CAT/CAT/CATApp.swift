@@ -1,17 +1,30 @@
-//
-//  CATApp.swift
-//  CAT
-//
-//  Created by leo on 4/13/26.
-//
-
 import SwiftUI
 
 @main
 struct CATApp: App {
+    @State private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView()
+                .environment(appState)
         }
+        .defaultSize(width: 800, height: 600)
+
+        WindowGroup("Todo", for: TodoFileID.self) { $fileID in
+            if let fileID {
+                TodoDocumentView(fileID: fileID)
+                    .environment(appState)
+            }
+        }
+        .defaultSize(width: 500, height: 400)
+
+        MenuBarExtra {
+            MenuBarTodoView()
+                .environment(appState)
+        } label: {
+            Label("CAT", systemImage: "checklist")
+        }
+        .menuBarExtraStyle(.window)
     }
 }
