@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TodoListView: View {
     @Environment(AppState.self) private var appState
+    @Environment(ThemeManager.self) private var themeManager
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
@@ -16,11 +17,13 @@ struct TodoListView: View {
 
     @ViewBuilder
     private func fileContent(_ file: MonitoredFile) -> some View {
+        let theme = themeManager.currentTheme
+
         List {
             if let error = file.errorMessage {
                 Section {
                     Label(error, systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(.red)
+                        .foregroundStyle(theme.errorColor)
                 }
             }
 
@@ -34,12 +37,13 @@ struct TodoListView: View {
                     Spacer()
                     Text(file.url.path)
                         .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(theme.tertiaryText)
                         .lineLimit(1)
                         .truncationMode(.head)
                 }
             }
         }
+        .scrollContentBackground(theme.isCustom ? .hidden : .automatic)
         .navigationTitle(file.displayName)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
