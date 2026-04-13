@@ -26,6 +26,9 @@ final class AppState {
     @ObservationIgnored
     private let parser = MarkdownParser()
 
+    @ObservationIgnored
+    private(set) var floatingPanel = FloatingPanelController()
+
     // MARK: - Computed
 
     var selectedFile: MonitoredFile? {
@@ -120,6 +123,11 @@ final class AppState {
                 }
             }
         }
+    }
+
+    @MainActor
+    func toggleFloatingTodos() {
+        floatingPanel.toggle(appState: self)
     }
 
     func stopWatching() {
