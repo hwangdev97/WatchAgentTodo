@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SidebarView: View {
     @Environment(AppState.self) private var appState
+    @Environment(ThemeManager.self) private var themeManager
+    @State private var showingThemePicker = false
 
     var body: some View {
         @Bindable var appState = appState
@@ -22,9 +24,20 @@ struct SidebarView: View {
                             .tag(file.id)
                     }
                 }
+                .scrollContentBackground(themeManager.currentTheme.isCustom ? .hidden : .automatic)
             }
         }
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    showingThemePicker.toggle()
+                } label: {
+                    Label("Theme", systemImage: "paintpalette")
+                }
+                .popover(isPresented: $showingThemePicker) {
+                    ThemePickerView()
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 DirectoryPickerButton()
             }
@@ -57,11 +70,15 @@ struct SidebarView: View {
 
 private struct SidebarRow: View {
     let file: MonitoredFile
+    @Environment(ThemeManager.self) private var themeManager
 
     var body: some View {
+        let theme = themeManager.currentTheme
+
         VStack(alignment: .leading, spacing: 4) {
             Text(file.displayName)
                 .font(.headline)
+                .foregroundStyle(theme.primaryText)
                 .lineLimit(1)
 
             HStack(spacing: 12) {
@@ -70,18 +87,18 @@ private struct SidebarRow: View {
                     systemImage: "checklist"
                 )
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.secondaryText)
 
                 if file.errorMessage != nil {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.yellow)
+                        .foregroundStyle(theme.warningColor)
                         .font(.caption)
                 }
             }
 
             Text(file.lastModified, style: .relative)
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(theme.tertiaryText)
         }
         .padding(.vertical, 2)
     }

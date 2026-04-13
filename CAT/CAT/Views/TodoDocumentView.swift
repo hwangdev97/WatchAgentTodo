@@ -3,19 +3,22 @@ import SwiftUI
 struct TodoDocumentView: View {
     let fileID: TodoFileID
     @Environment(AppState.self) private var appState
+    @Environment(ThemeManager.self) private var themeManager
 
     private var file: MonitoredFile? {
         appState.monitoredFiles.first { $0.id == fileID }
     }
 
     var body: some View {
+        let theme = themeManager.currentTheme
+
         Group {
             if let file {
                 List {
                     if let error = file.errorMessage {
                         Section {
                             Label(error, systemImage: "exclamationmark.triangle")
-                                .foregroundStyle(.red)
+                                .foregroundStyle(theme.errorColor)
                         }
                     }
 
@@ -27,6 +30,7 @@ struct TodoDocumentView: View {
                         Text("\(file.completedCount)/\(file.todoCount) completed")
                     }
                 }
+                .scrollContentBackground(theme.isCustom ? .hidden : .automatic)
                 .navigationTitle(file.displayName)
             } else {
                 ContentUnavailableView(
@@ -36,6 +40,7 @@ struct TodoDocumentView: View {
                 )
             }
         }
+        .themedBackground(theme)
         .toolbar {
             if let file {
                 ToolbarItem(placement: .primaryAction) {

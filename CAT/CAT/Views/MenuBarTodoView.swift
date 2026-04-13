@@ -2,19 +2,23 @@ import SwiftUI
 
 struct MenuBarTodoView: View {
     @Environment(AppState.self) private var appState
+    @Environment(ThemeManager.self) private var themeManager
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
+        let theme = themeManager.currentTheme
+
         VStack(alignment: .leading, spacing: 8) {
             // Summary header
             HStack {
                 Text("CAT")
                     .font(.headline)
+                    .foregroundStyle(theme.primaryText)
                 Spacer()
                 if appState.totalTodoCount > 0 {
                     Text("\(appState.completedTodoCount)/\(appState.totalTodoCount)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(theme.secondaryText)
                 }
             }
 
@@ -23,7 +27,7 @@ struct MenuBarTodoView: View {
             if appState.monitoredFiles.isEmpty {
                 Text("No todo files found")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
                     .padding(.vertical, 4)
             } else {
                 ScrollView {
@@ -56,19 +60,23 @@ struct MenuBarTodoView: View {
         }
         .padding(12)
         .frame(width: 280)
+        .themedBackground(theme)
     }
 
     @ViewBuilder
     private func menuBarFileRow(_ file: MonitoredFile) -> some View {
+        let theme = themeManager.currentTheme
+
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(file.displayName)
                     .font(.subheadline)
+                    .foregroundStyle(theme.primaryText)
                     .lineLimit(1)
 
                 Text("\(file.completedCount)/\(file.todoCount) completed")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
             }
 
             Spacer()
@@ -79,12 +87,12 @@ struct MenuBarTodoView: View {
                     .fontWeight(.medium)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
-                    .background(.red.opacity(0.15))
-                    .foregroundStyle(.red)
+                    .background(theme.pendingBadgeColor.opacity(0.15))
+                    .foregroundStyle(theme.pendingBadgeColor)
                     .clipShape(Capsule())
             } else {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
+                    .foregroundStyle(theme.completedColor)
                     .font(.caption)
             }
         }
