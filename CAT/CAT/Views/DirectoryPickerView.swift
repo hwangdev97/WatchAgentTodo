@@ -18,6 +18,7 @@ struct DirectoryPickerButton: View {
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
         panel.canCreateDirectories = false
+        panel.showsHiddenFiles = true
         panel.message = "Choose a directory to monitor for todo.md files"
         panel.prompt = "Monitor"
 

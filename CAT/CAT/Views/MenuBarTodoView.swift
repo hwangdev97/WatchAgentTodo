@@ -44,6 +44,14 @@ struct MenuBarTodoView: View {
                 }
                 .buttonStyle(.borderless)
 
+                Button {
+                    appState.toggleFloatingTodos()
+                } label: {
+                    Image(systemName: "pin")
+                }
+                .buttonStyle(.borderless)
+                .help("Floating Todos")
+
                 Spacer()
 
                 Button {

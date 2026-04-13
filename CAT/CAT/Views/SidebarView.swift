@@ -30,6 +30,13 @@ struct SidebarView: View {
             }
             ToolbarItem(placement: .primaryAction) {
                 Button {
+                    appState.toggleFloatingTodos()
+                } label: {
+                    Label("Floating Todos", systemImage: "pin")
+                }
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Button {
                     Task { await appState.refreshAll() }
                 } label: {
                     Label("Refresh", systemImage: "arrow.clockwise")
@@ -46,6 +53,7 @@ struct SidebarView: View {
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
         panel.canCreateDirectories = false
+        panel.showsHiddenFiles = true
         panel.message = "Choose a directory to monitor for todo.md files"
         panel.prompt = "Monitor"
 
